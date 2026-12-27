@@ -15,7 +15,7 @@ An AI agent that writes code needs somewhere to run it, and that place should no
 
 Both promise strong isolation and sub-second start. This post compares them from Microsoft's documentation and announcement posts as they stood in December 2026: what state each keeps, how outbound traffic is controlled, how each is billed, and which to pick.
 
-**TL;DR:** Dynamic sessions give you a pool-managed, short-lived execution slot behind one HTTP endpoint. Sandboxes give you individual microVMs that you create, suspend, snapshot and delete through a CLI or SDK, with persistent volumes and per-sandbox egress rules. Microsoft's documentation says to consider Sandboxes for new projects, while dynamic sessions stay supported. Before you move, note that a sandbox has unrestricted outbound access until you add an egress policy, whereas a session blocks outbound requests by default.
+**TL;DR:** Dynamic sessions give you a pool-managed, short-lived execution slot behind one HTTP endpoint. Sandboxes give you individual microVMs that you create, suspend, snapshot and delete through a CLI or SDK, with persistent volumes and per-sandbox egress rules. Microsoft's documentation says to consider Sandboxes for new projects, and its preview announcement says dynamic sessions stay supported. Before you move, note that a sandbox has unrestricted outbound access until you add an egress policy, whereas a session blocks outbound requests by default.
 {: .notice--info}
 
 ## Two models for the same job
@@ -80,7 +80,7 @@ The documentation lists limits that are easy to miss:
 - With a Data Disk volume attached, only Disk mode is supported. Memory snapshots are not available.
 - A sandbox created from a snapshot takes the CPU, memory and disk size captured in it, and you cannot change them.
 - Networking settings are not part of a snapshot. The [snapshots page](https://sandboxes.azure.com/docs/sandboxes/snapshots) says egress policies, ingress ports and virtual network integration must be set on every sandbox created from one.
-- Snapshots belong to one sandbox group, and so to that group's region.
+- Snapshots belong to one sandbox group, and a group is a regional resource.
 - A snapshot captures local state only. The lifecycle page warns that tokens and locks can expire while a sandbox is inactive, and that a sandbox created from a snapshot can repeat earlier commands.
 
 ## Egress control: the part built for agents
@@ -92,7 +92,7 @@ The [egress documentation](https://sandboxes.azure.com/docs/sandboxes/sandbox/eg
 Two capabilities matter for agent workloads:
 
 - **Credential injection.** A transform rule adds a header to matching outbound requests, taking its value from a secret stored on the sandbox group. The proxy can also inject a managed identity token. The general availability announcement's point is that the agent gets access without ever holding the API key.
-- **Audit.** Allowed and denied requests appear in a Network Audit view in the portal, and the CLI can list egress decisions.
+- **Audit.** Allowed and denied requests appear in a Network audit view in the portal, and the CLI can list egress decisions.
 
 Now the caveat. The Sandboxes overview states that without a policy, outbound access is unrestricted. Egress policies are opt-in.
 
