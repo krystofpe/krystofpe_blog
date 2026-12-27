@@ -79,7 +79,7 @@ As of December 2026:
 | Area | What the sources say |
 | --- | --- |
 | Models | Claude Opus 4.8 and newer, per the announcement |
-| Platforms | Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud, Microsoft Foundry |
+| Platforms | Claude Platform, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud, Microsoft Foundry |
 | Eligible calls | Only custom tools the request defines. Not server tools, MCP connector tools, Anthropic-schema tools such as bash, or programmatic tool calls |
 | Not available with | Batch processing, the SDK tool runner, on-demand compaction |
 | Time limits | None enforced by the API, and no stated cap on concurrent running calls |
