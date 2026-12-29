@@ -23,6 +23,7 @@ twitter_username: username
 github_username: username
 minimal_mistakes_skin: "air" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 search: true
+og_image: "/assets/images/bio-photo.jpg" # picture shown when a link to the site is shared
 
 # Google Analytics
 google_tag_id: G-7X0K1QE975
