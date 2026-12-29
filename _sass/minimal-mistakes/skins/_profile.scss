@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Profile skin
+   The colours of the profile page (krystofpe.github.io/krystofpe_profile):
+   near-white paper, dark ink, one muted navy and a quiet code palette.
+   ========================================================================== */
+
+/* Colors */
+$background-color: #fcfcfd !default;
+$text-color: #1c2024 !default;
+$muted-text-color: #60646c !default;
+$primary-color: #33466a !default;
+$border-color: #d9d9e0 !default;
+$code-background-color: #f0f0f3 !default;
+$form-background-color: #f0f0f3 !default;
+$footer-background-color: #1c2024 !default;
+$info-color: #37598f !default;
+$focus-color: #3f6ab5 !default;
+
+/* links */
+$link-color: #33466a !default;
+$link-color-hover: #283a5a !default;
+$masthead-link-color: $text-color !default;
+$masthead-link-color-hover: $text-color !default;
+$navicon-link-color-hover: mix(#fff, $text-color, 80%) !default;
+
+/* syntax highlighting (base16): a light block with the profile's code colours */
+$base00: #f0f0f3 !default; /* block background */
+$base01: #e8e8ec !default;
+$base02: #e0e1e6 !default;
+$base03: #8b8d98 !default;
+$base04: #60646c !default; /* comments, line numbers */
+$base05: #1c2024 !default; /* plain code */
+$base06: #e0e1e6 !default; /* highlighted line */
+$base07: #1c2024 !default;
+$base08: #7b4574 !default; /* variables, constants */
+$base09: #37598f !default; /* numbers, literals */
+$base0a: #37598f !default; /* types, classes */
+$base0b: #6f5416 !default; /* strings */
+$base0c: #37598f !default; /* operators, tags, command options */
+$base0d: #7b4574 !default; /* functions, attributes */
+$base0e: #37598f !default; /* keywords */
+$base0f: #7b4574 !default;
+
+/* The footer is a dark band, like the contact band on the profile page */
+.page__footer {
+  color: #edeef0 !important; // override
+}
+
+.page__footer footer .fas,
+.page__footer footer .fab,
+.page__footer footer .far,
+.page__footer footer .fal,
+.page__footer-follow .social-icons .svg-inline--fa {
+  color: #b0b4ba;
+}
+
+.page__footer-copyright {
+  color: #b0b4ba;
+}
+
+/* Code blocks get the hairline the profile page draws around its code panel.
+   A shadow, not a border, so no block changes size. */
+div.highlighter-rouge,
+figure.highlight {
+  box-shadow: 0 0 0 1px $border-color;
+}
+
+/* The theme paints the copy button pale yellow for its dark code blocks */
+.highlight pre.highlight .clipboard-copy-button {
+  color: $text-color;
+  opacity: 0.55;
+}
+
+.highlight pre.highlight:hover .clipboard-copy-button {
+  opacity: 1;
+}
