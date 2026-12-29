@@ -79,7 +79,7 @@ A single Power Automate flow writes every log entry. The canvas app calls it by 
 ![Power Automate logging flow]({{ '/assets/images/power-automate-logging-flow.png' | relative_url }})
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Canvas App"] --> B["Reusable Logging Component"]
     B --> C["Power Automate Flow (Service Account)"]
     C --> D["Actions List Lookup"]

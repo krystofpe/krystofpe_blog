@@ -23,7 +23,7 @@ This post covers three things: a condensed setup so you can reproduce it, the ac
 The mental model is worth getting right before you touch any config. Claude Code talks to a **live browser tab** running your app in Power Apps Studio. The PAC CLI supplies the auth tokens. The MCP server is the bridge.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Claude Code CLI"] -->|MCP / stdio| B["canvas-authoring<br/>MCP server (dnx / .NET)"]
     B -->|sync_canvas<br/>compile_canvas| C["Live coauthoring session<br/>(open Studio browser tab)"]
     D["PAC CLI<br/>(pac auth)"] -->|tokens| B

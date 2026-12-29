@@ -21,7 +21,7 @@ By the end you'll have Claude Code reading your canvas app as plain `.pa.yaml`, 
 Get the mental model right first and most of the setup explains itself. Claude Code never talks to Power Apps directly. It talks to an MCP server, and that server reaches your app through a **live browser tab** running in Power Apps Studio. PAC CLI supplies the auth tokens. Nothing else.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Claude Code CLI"] -->|MCP / stdio| B["canvas-authoring<br/>MCP server (dnx / .NET 10)"]
     B -->|sync_canvas<br/>compile_canvas| C["Live coauthoring session<br/>(open Studio browser tab)"]
     D["PAC CLI<br/>(pac auth)"] -->|tokens| B
