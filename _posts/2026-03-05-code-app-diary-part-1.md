@@ -9,7 +9,7 @@ toc: true
 excerpt: "My first attempts at building a Power Apps code app from scratch: setting up the toolchain, fighting through prompting via Codex and GitHub Copilot"
 ---
 
-I kept bumping into hot takes claiming “[canvas apps]({% post_url 2026-06-06-code-review-canvas-apps-claude-code %}) are dead, long live code apps,” so I decided to find out what the fuss was about. If code apps truly unlock pro-dev agility without leaving the Power Platform behind, I want firsthand proof. This diary is my running log of that experiment.
+I kept bumping into hot takes claiming “[canvas apps]({{ site.baseurl }}{% post_url 2026-06-06-code-review-canvas-apps-claude-code %}) are dead, long live code apps,” so I decided to find out what the fuss was about. If code apps truly unlock pro-dev agility without leaving the Power Platform behind, I want firsthand proof. This diary is my running log of that experiment.
 
 **TL;DR:** Part 1 takes a Power Apps code app from a blank laptop to a deployed, empty Vite + React shell. It covers the toolchain (Node 20, .NET SDK, PAC CLI), scaffolding from Microsoft’s Vite template, wiring Dataverse data sources, running locally inside the Power Apps host, and pushing to an environment. Part 2 moves on to building screens with Codex and GitHub Copilot.
 {: .notice--info}
@@ -140,4 +140,4 @@ With the tooling now behaving, I’m wrapping this entry as soon as the skeleton
 
 ## To Be Continued
 
-Part 2 will cover the actual building and editing experience: how I lean on Codex, GitHub Copilot, and PAC CLI together to evolve screens, wire Dataverse data safely, add [structured telemetry like the logging pattern I use in canvas apps]({% post_url 2026-03-04-custom-logging-canvas-apps %}), and recover when the AI guesses wrong. If you are curious about pairing AI tools with Power Apps code workflows, keep an eye on the feed; the next installment is entirely about that collaboration.
+Part 2 will cover the actual building and editing experience: how I lean on Codex, GitHub Copilot, and PAC CLI together to evolve screens, wire Dataverse data safely, add [structured telemetry like the logging pattern I use in canvas apps]({{ site.baseurl }}{% post_url 2026-03-04-custom-logging-canvas-apps %}), and recover when the AI guesses wrong. If you are curious about pairing AI tools with Power Apps code workflows, keep an eye on the feed; the next installment is entirely about that collaboration.
