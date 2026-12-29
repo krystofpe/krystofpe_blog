@@ -60,7 +60,7 @@ The guidance tool serves four named skills: `agent-authoring`, `workflow-authori
 
 ## Connecting a client: two documented, the rest uncharted
 
-Microsoft documents two clients. The shape matches this blog's [canvas apps MCP tutorial]({% post_url 2026-06-11-canvas-apps-claude-code-mcp-tutorial %}): a Microsoft-published server that the client launches locally over stdio.
+Microsoft documents two clients. The shape matches this blog's [canvas apps MCP tutorial]({{ site.baseurl }}{% post_url 2026-06-11-canvas-apps-claude-code-mcp-tutorial %}): a Microsoft-published server that the client launches locally over stdio.
 
 ### Visual Studio Code
 

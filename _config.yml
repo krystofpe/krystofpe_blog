@@ -15,14 +15,13 @@
 # in the templates via {{ site.myvariable }}.
 title: Krystof Penka
 email: krystof.penka@outlook.com
-description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-twitter_username: username
-github_username: username
+description: >- # shown in search results, link previews and the feed
+  Notes on building with Power Platform, Azure and AI coding tools:
+  Canvas Apps, Copilot Studio, MCP and the occasional shiny idea.
 minimal_mistakes_skin: "air" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 search: true
+og_image: "/assets/images/bio-photo.jpg" # picture shown when a link to the site is shared
+enable_copy_code_button: true # "copy" button on code blocks
 
 # Google Analytics
 google_tag_id: G-7X0K1QE975
@@ -40,23 +39,25 @@ include:
   - _pages
 
 # Exclude from processing.
-# The following items will not be processed, by default. Create a custom list
-# to override the default setting.
-# exclude:
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# Jekyll skips the first seven by default. A custom list overrides that
+# default, so they are repeated here.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - README.md # the theme starter's readme, not a page of the blog
+  - templates/ # sample posts kept for reference, not for publishing
 
 # Plugins (previously gems:)
 plugins:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
-# - jekyll-feed
+  - jekyll-feed
   - jemoji
   - jekyll-include-cache
 
@@ -64,19 +65,13 @@ author:
   name   : "Krystof Penka"
   avatar : "/assets/images/bio-photo.jpg"
   bio    : "Tinkering away in the Microsoft universe — coding, building, and occasionally wandering off to chase whatever shiny idea catches my eye."
-#  links:
-#    - label: "Website"
-#      icon: "fas fa-fw fa-link"
-#      url: "https://"
-#    - label: "Twitter"
-#      icon: "fab fa-fw fa-twitter-square"
-#      url: "https://twitter.com/"
-#    - label: "GitHub"
-#      icon: "fab fa-fw fa-github"
-#      url: "https://github.com/"
-#    - label: "Instagram"
-#      icon: "fab fa-fw fa-instagram"
-#      url: "https://instagram.com/"
+  links:
+    - label: "About me"
+      icon: "fas fa-fw fa-link"
+      url: "https://krystofpe.github.io/krystofpe_profile/"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/krystofpe"
 
 # footer:
 #  links:
@@ -99,6 +94,8 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
+      show_date: true
+      toc_sticky: true
       comments: true
       share: false
       related: true

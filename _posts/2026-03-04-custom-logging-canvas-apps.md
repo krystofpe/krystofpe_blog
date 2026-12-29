@@ -79,7 +79,7 @@ A single Power Automate flow writes every log entry. The canvas app calls it by 
 ![Power Automate logging flow]({{ '/assets/images/power-automate-logging-flow.png' | relative_url }})
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Canvas App"] --> B["Reusable Logging Component"]
     B --> C["Power Automate Flow (Service Account)"]
     C --> D["Actions List Lookup"]
@@ -112,7 +112,7 @@ The logger is intentionally fire-and-forget—there is no **Respond to Power App
 
 ## Works with Any Stack that Can Reach SharePoint
 
-Because SharePoint lists and Power Automate connectors are ubiquitous inside Microsoft 365, the same logging hub now serves far more than canvas apps. Any stack that can write to the SharePoint `analytics` list—or call a HTTP-triggered variant of the logging flow—can emit the same structured telemetry. We already pipe events from standalone Power Automate processes, VBA macros (via a custom HTTP-trigger logging flow), [Power Apps code apps]({% post_url 2026-03-05-code-app-diary-part-1 %}), and other lightweight scripts. Standardizing on the same action catalog gives every team the same reporting vocabulary no matter which runtime initiated the event.
+Because SharePoint lists and Power Automate connectors are ubiquitous inside Microsoft 365, the same logging hub now serves far more than canvas apps. Any stack that can write to the SharePoint `analytics` list—or call a HTTP-triggered variant of the logging flow—can emit the same structured telemetry. We already pipe events from standalone Power Automate processes, VBA macros (via a custom HTTP-trigger logging flow), [Power Apps code apps]({{ site.baseurl }}{% post_url 2026-03-05-code-app-diary-part-1 %}), and other lightweight scripts. Standardizing on the same action catalog gives every team the same reporting vocabulary no matter which runtime initiated the event.
 
 ## Instrumenting the Canvas App
 
@@ -121,7 +121,7 @@ Because SharePoint lists and Power Automate connectors are ubiquitous inside Mic
 - Wrap critical logic in [`IfError`](https://learn.microsoft.com/power-platform/power-fx/reference/function-iferror) to make sure the user action completes even when the logging flow is down; surface a subtle notification if logging fails.
 - Trigger logging at meaningful checkpoints: submitting forms, launching integrations, saving drafts, or handling unexpected errors.
 
-Because the logger lives in the app as a component plus a handful of Power Fx formulas, it is exactly the kind of thing worth a second pass in [a structured canvas app review]({% post_url 2026-06-06-code-review-canvas-apps-claude-code %}) before you ship it across environments.
+Because the logger lives in the app as a component plus a handful of Power Fx formulas, it is exactly the kind of thing worth a second pass in [a structured canvas app review]({{ site.baseurl }}{% post_url 2026-06-06-code-review-canvas-apps-claude-code %}) before you ship it across environments.
 
 ## Making the Analytics Actionable
 

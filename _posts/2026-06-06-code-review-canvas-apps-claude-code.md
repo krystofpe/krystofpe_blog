@@ -23,7 +23,7 @@ This post covers three things: a condensed setup so you can reproduce it, the ac
 The mental model is worth getting right before you touch any config. Claude Code talks to a **live browser tab** running your app in Power Apps Studio. The PAC CLI supplies the auth tokens. The MCP server is the bridge.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Claude Code CLI"] -->|MCP / stdio| B["canvas-authoring<br/>MCP server (dnx / .NET)"]
     B -->|sync_canvas<br/>compile_canvas| C["Live coauthoring session<br/>(open Studio browser tab)"]
     D["PAC CLI<br/>(pac auth)"] -->|tokens| B
@@ -40,7 +40,7 @@ Two things follow from this diagram that trip everyone up:
 
 ## Setting it up
 
-This is the condensed version, enough to get you reviewing. If you want the complete, step-by-step walk-through — IDs, scopes, PAC auth, and a troubleshooting table — see the [full setup tutorial]({% post_url 2026-06-11-canvas-apps-claude-code-mcp-tutorial %}).
+This is the condensed version, enough to get you reviewing. If you want the complete, step-by-step walk-through — IDs, scopes, PAC auth, and a troubleshooting table — see the [full setup tutorial]({{ site.baseurl }}{% post_url 2026-06-11-canvas-apps-claude-code-mcp-tutorial %}).
 
 ### Prerequisites
 
@@ -125,7 +125,7 @@ Because the app is now plain text, the review is a *real* review. The things Cla
 - **Naming and consistency** — controls left as `Button1`, `Label3` across screens, which makes every other formula harder to read.
 - **Accessibility gaps** — images and icons missing `AccessibleLabel`.
 
-Several of these themes (duplication, hardcoded values, consistency) are the same ones I wrestled with when building a [custom logging pattern for canvas apps]({% post_url 2026-03-04-custom-logging-canvas-apps %}); a review that surfaces them automatically is a real time-saver.
+Several of these themes (duplication, hardcoded values, consistency) are the same ones I wrestled with when building a [custom logging pattern for canvas apps]({{ site.baseurl }}{% post_url 2026-03-04-custom-logging-canvas-apps %}); a review that surfaces them automatically is a real time-saver.
 
 The part that makes this more than a linter: the MCP gives Claude `describe_control`, `list_apis`, `describe_api`, `list_data_sources`, and `get_data_source_schema`. So it isn't guessing at property names or column types — it can check a formula against the **actual** schema of the data source it queries, and against the **real** property surface of the control it lives on. That's context a human reviewer usually has to go dig for tab by tab.
 
@@ -164,6 +164,6 @@ That gives you the same `.pa.yaml` files to read and review locally — but note
 
 For *reviewing* canvas apps: unreservedly yes, even in preview. Turning an app into readable, schema-aware source and pointing a capable agent at it caught things in minutes that would take a careful human a long afternoon of clicking through Studio. The delegation and duplicated-formula findings alone paid for the setup.
 
-For *editing* production apps through it: I'd stay cautious while it's preview, keep the component caveat in mind, and lean on `compile_canvas` as the safety net it's meant to be. The direction is clearly right: canvas apps are finally something you can [treat like code]({% post_url 2026-03-05-code-app-diary-part-1 %}), and the tooling to review them like code is catching up fast.
+For *editing* production apps through it: I'd stay cautious while it's preview, keep the component caveat in mind, and lean on `compile_canvas` as the safety net it's meant to be. The direction is clearly right: canvas apps are finally something you can [treat like code]({{ site.baseurl }}{% post_url 2026-03-05-code-app-diary-part-1 %}), and the tooling to review them like code is catching up fast.
 
-*Setup details in this post are condensed from my [full setup tutorial]({% post_url 2026-06-11-canvas-apps-claude-code-mcp-tutorial %}) for the Canvas Authoring MCP; if the sync step misbehaves, nine times out of ten it's coauthoring being off or PAC auth pointing at the wrong environment.*
+*Setup details in this post are condensed from my [full setup tutorial]({{ site.baseurl }}{% post_url 2026-06-11-canvas-apps-claude-code-mcp-tutorial %}) for the Canvas Authoring MCP; if the sync step misbehaves, nine times out of ten it's coauthoring being off or PAC auth pointing at the wrong environment.*

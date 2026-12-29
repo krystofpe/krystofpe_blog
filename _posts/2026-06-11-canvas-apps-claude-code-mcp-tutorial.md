@@ -9,7 +9,7 @@ toc: true
 excerpt: "The full, step-by-step setup behind reviewing Power Apps canvas apps with Claude Code: plugin, coauthoring, the MCP server, PAC auth, and your first review run."
 ---
 
-When I [reviewed a canvas app with Claude Code]({% post_url 2026-06-06-code-review-canvas-apps-claude-code %}), I kept the setup to a single condensed section so the story stayed about the review. This post is the part I left out: the complete walk-through, start to finish, including the two or three places everyone gets stuck.
+When I [reviewed a canvas app with Claude Code]({{ site.baseurl }}{% post_url 2026-06-06-code-review-canvas-apps-claude-code %}), I kept the setup to a single condensed section so the story stayed about the review. This post is the part I left out: the complete walk-through, start to finish, including the two or three places everyone gets stuck.
 
 By the end you'll have Claude Code reading your canvas app as plain `.pa.yaml`, grounded in the real control and data-source schema, and validating its own edits against the live authoring service before they touch the app.
 
@@ -21,7 +21,7 @@ By the end you'll have Claude Code reading your canvas app as plain `.pa.yaml`, 
 Get the mental model right first and most of the setup explains itself. Claude Code never talks to Power Apps directly. It talks to an MCP server, and that server reaches your app through a **live browser tab** running in Power Apps Studio. PAC CLI supplies the auth tokens. Nothing else.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Claude Code CLI"] -->|MCP / stdio| B["canvas-authoring<br/>MCP server (dnx / .NET 10)"]
     B -->|sync_canvas<br/>compile_canvas| C["Live coauthoring session<br/>(open Studio browser tab)"]
     D["PAC CLI<br/>(pac auth)"] -->|tokens| B
@@ -188,7 +188,7 @@ Under the hood `sync_canvas` writes one `.pa.yaml` file per screen into `./revie
       Fill: =RGBA(0, 120, 212, 1)
 ```
 
-Because it's plain text grounded in real metadata — the MCP gives Claude `describe_control`, `list_apis`, `describe_api`, `list_data_sources`, and `get_data_source_schema` — the feedback is checked against the actual schema rather than guessed. Expect it to flag delegation risks, duplicated Power Fx, hardcoded values and magic strings, sloppy naming, and missing `AccessibleLabel` properties. I covered what a real run surfaced in the [companion review post]({% post_url 2026-06-06-code-review-canvas-apps-claude-code %}).
+Because it's plain text grounded in real metadata — the MCP gives Claude `describe_control`, `list_apis`, `describe_api`, `list_data_sources`, and `get_data_source_schema` — the feedback is checked against the actual schema rather than guessed. Expect it to flag delegation risks, duplicated Power Fx, hardcoded values and magic strings, sloppy naming, and missing `AccessibleLabel` properties. I covered what a real run surfaced in the [companion review post]({{ site.baseurl }}{% post_url 2026-06-06-code-review-canvas-apps-claude-code %}).
 
 ### The edit-and-validate loop
 
@@ -222,8 +222,8 @@ That gives you the same `.pa.yaml` files to read and review locally. The catch: 
 
 ## Where to go from here
 
-You now have the full pipeline standing: source you can read, schema-grounded review, and validated edits. For what an actual review run catches — the delegation traps, the duplicated formulas, and an honest account of where coauthoring mode still falls short — read the [canvas app code-review walkthrough]({% post_url 2026-06-06-code-review-canvas-apps-claude-code %}).
+You now have the full pipeline standing: source you can read, schema-grounded review, and validated edits. For what an actual review run catches — the delegation traps, the duplicated formulas, and an honest account of where coauthoring mode still falls short — read the [canvas app code-review walkthrough]({{ site.baseurl }}{% post_url 2026-06-06-code-review-canvas-apps-claude-code %}).
 
-And if you're curious how this fits the broader "treat Power Apps like code" direction, my [Code App Diary]({% post_url 2026-03-05-code-app-diary-part-1 %}) tracks the same instinct from the other end.
+And if you're curious how this fits the broader "treat Power Apps like code" direction, my [Code App Diary]({{ site.baseurl }}{% post_url 2026-03-05-code-app-diary-part-1 %}) tracks the same instinct from the other end.
 
 *This setup is current for the preview release of the Canvas Authoring MCP. It's prerelease software — behavior changes, and the component caveat above is observed, not documented. Test before you build a team workflow on it.*
