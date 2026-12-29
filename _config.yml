@@ -24,6 +24,7 @@ github_username: username
 minimal_mistakes_skin: "air" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 search: true
 og_image: "/assets/images/bio-photo.jpg" # picture shown when a link to the site is shared
+enable_copy_code_button: true # "copy" button on code blocks
 
 # Google Analytics
 google_tag_id: G-7X0K1QE975
@@ -57,7 +58,7 @@ plugins:
   - jekyll-paginate
   - jekyll-sitemap
   - jekyll-gist
-# - jekyll-feed
+  - jekyll-feed
   - jemoji
   - jekyll-include-cache
 
@@ -65,19 +66,13 @@ author:
   name   : "Krystof Penka"
   avatar : "/assets/images/bio-photo.jpg"
   bio    : "Tinkering away in the Microsoft universe — coding, building, and occasionally wandering off to chase whatever shiny idea catches my eye."
-#  links:
-#    - label: "Website"
-#      icon: "fas fa-fw fa-link"
-#      url: "https://"
-#    - label: "Twitter"
-#      icon: "fab fa-fw fa-twitter-square"
-#      url: "https://twitter.com/"
-#    - label: "GitHub"
-#      icon: "fab fa-fw fa-github"
-#      url: "https://github.com/"
-#    - label: "Instagram"
-#      icon: "fab fa-fw fa-instagram"
-#      url: "https://instagram.com/"
+  links:
+    - label: "About me"
+      icon: "fas fa-fw fa-link"
+      url: "https://krystofpe.github.io/krystofpe_profile/"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/krystofpe"
 
 # footer:
 #  links:
@@ -100,6 +95,8 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
+      show_date: true
+      toc_sticky: true
       comments: true
       share: false
       related: true
