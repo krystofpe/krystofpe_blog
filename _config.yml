@@ -18,7 +18,7 @@ email: krystof.penka@outlook.com
 description: >- # shown in search results, link previews and the feed
   Notes on building with Power Platform, Azure and AI coding tools:
   Canvas Apps, Copilot Studio, MCP and the occasional shiny idea.
-minimal_mistakes_skin: "air" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
+minimal_mistakes_skin: "profile" # "profile" (the colours of the profile page), "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise"
 search: true
 og_image: "/assets/images/bio-photo.jpg" # picture shown when a link to the site is shared
 enable_copy_code_button: true # "copy" button on code blocks
