@@ -13,15 +13,55 @@
 <script type="module">
   const blocks = document.querySelectorAll("pre > code.language-mermaid");
   if (blocks.length) {
-    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
-    blocks.forEach((code) => {
-      const diagram = document.createElement("div");
-      diagram.className = "mermaid";
-      diagram.style.textAlign = "center";
-      diagram.textContent = code.textContent;
-      code.parentElement.replaceWith(diagram);
+    // A diagram wider than the text column shrinks to fit, but never below this
+    // scale (about 10px labels). Past that it keeps its size and scrolls sideways.
+    const MIN_SCALE = 0.6;
+
+    // Rendering changes the height of the page, so a link to a heading further
+    // down would land in the wrong place. Remember where the link points.
+    let linkTarget = null;
+    try {
+      linkTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {
+      // A malformed #fragment: nothing to go back to.
+    }
+    let readerMoved = false;
+    for (const type of ["wheel", "touchstart", "keydown"]) {
+      addEventListener(type, () => { readerMoved = true; }, { once: true, passive: true });
+    }
+
+    // Pinned to the version the posts were checked with. Change it on purpose,
+    // then look at every diagram again.
+    const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs");
+    mermaid.initialize({
+      startOnLoad: false,
+      suppressErrorRendering: true,
+      theme: "neutral",
+      fontFamily: getComputedStyle(document.body).fontFamily,
     });
-    mermaid.initialize({ startOnLoad: false });
-    await mermaid.run({ querySelector: "div.mermaid" });
+
+    let count = 0;
+    for (const code of blocks) {
+      try {
+        const { svg, bindFunctions } = await mermaid.render(`mermaid-diagram-${++count}`, code.textContent);
+        const figure = document.createElement("div");
+        figure.className = "mermaid-diagram";
+        figure.style.cssText = "margin: 0 0 0.5em; overflow-x: auto;";
+        figure.innerHTML = svg;
+        const drawing = figure.querySelector("svg");
+        drawing.style.display = "block";
+        drawing.style.margin = "0 auto";
+        drawing.style.minWidth = `${Math.ceil(drawing.viewBox.baseVal.width * MIN_SCALE)}px`;
+        code.parentElement.replaceWith(figure);
+        bindFunctions?.(figure);
+        // Let keyboard users scroll a diagram that does not fit.
+        if (figure.scrollWidth > figure.clientWidth) figure.tabIndex = 0;
+      } catch (error) {
+        // Leave the code block alone, so the reader still gets the source.
+        console.error("Mermaid could not render a diagram:", error);
+      }
+    }
+
+    if (linkTarget && !readerMoved) linkTarget.scrollIntoView();
   }
 </script>
